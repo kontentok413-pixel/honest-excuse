@@ -19,13 +19,15 @@ EXCUSE = (
 
 
 def validate_excuse(line: str) -> str:
-    """Ensure the excuse is a single non-empty line within 280 characters."""
+    """Ensure the excuse is a single non-blank line within 280 characters."""
     if "\n" in line or "\r" in line:
         raise ValueError("Excuse must be a single line with no line breaks.")
     if not (1 <= len(line) <= 280):
         raise ValueError(
             f"Excuse length must be 1-280 characters, got {len(line)}."
         )
+    if not line.strip():
+        raise ValueError("Excuse must not be whitespace-only.")
     return line
 
 
