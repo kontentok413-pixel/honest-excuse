@@ -1,27 +1,30 @@
-"""make.fun bounty entry for "The Honest Excuse".
+"""Bounty entry for make.fun: "The Honest Excuse".
 
-Outputs a single-line excuse for missing a deadline that is honest enough
-for a boss to accept while confessing the real, slightly incriminating reason.
+Writes a single-line excuse for missing a work deadline to entry.txt in the
+configured output directory.
 """
 
 import os
 from pathlib import Path
 
-# Chosen for direct boss-facing candour: owning a premature estimate made for
-# optics ("sounded decisive") rather than blaming external excuses or the boss.
+# Chosen over punchier "didn't start" jokes because a boss might actually
+# accept this: it owns the miss without blaming anyone and names a familiar
+# workplace delusion—mistaking days of anxious preoccupation for real progress.
+# Cut early filler ("thought about this task intensely for three days") down
+# to deadpan conversational cadence that lands on "until you asked to see it."
 EXCUSE = (
-    "I told you Tuesday because it sounded decisive, "
-    "not because I'd opened the file."
+    "I worried about this all week, which felt like working on it "
+    "until you asked to see it."
 )
 
 
 def validate_excuse(line: str) -> str:
-    """Ensure the excuse is a single non-empty line within 1-280 characters."""
-    if not isinstance(line, str) or "\n" in line or "\r" in line:
-        raise ValueError("Excuse must be a single line of text.")
+    """Ensure the excuse is a single non-empty line within 280 characters."""
+    if "\n" in line or "\r" in line:
+        raise ValueError("Excuse must be a single line with no line breaks.")
     if not (1 <= len(line) <= 280):
         raise ValueError(
-            f"Excuse must be 1-280 characters, got {len(line)}."
+            f"Excuse length must be 1-280 characters, got {len(line)}."
         )
     return line
 
@@ -30,8 +33,7 @@ def main() -> None:
     line = validate_excuse(EXCUSE)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "entry.txt"
-    output_path.write_text(f"{line}\n", encoding="utf-8")
+    (output_dir / "entry.txt").write_text(f"{line}\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
