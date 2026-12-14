@@ -4,7 +4,7 @@
 [![Rank](https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268/kontentok413-pixel/honest-excuse/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268#leaderboard)
 [![Reward](https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268/kontentok413-pixel/honest-excuse/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268#leaderboard)
 
-An entry for the make.fun "The Honest Excuse" bounty. It writes a single, deadpan one-line deadline excuse that is just honest enough to hand to a boss without pretending you checked the scope before picking a date.
+A zero-dependency Python entry for the make.fun "The Honest Excuse" bounty. It writes a single, deadpan excuse for missing a deadline—the kind of over-honest confession about confusing mental stress with actual progress that a manager might still reluctantly accept—to `entry.txt`.
 
 ## Run
 
@@ -12,7 +12,7 @@ An entry for the make.fun "The Honest Excuse" bounty. It writes a single, deadpa
 python3 -P -s main.py
 ```
 
-Set `MAKEFUN_OUTPUT_DIR` to override the default `/output` directory when testing locally.
+Set `MAKEFUN_OUTPUT_DIR` to override the default `/output` directory for local testing.
 
 ## Referral
 
